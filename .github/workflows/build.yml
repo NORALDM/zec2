@@ -38,7 +38,6 @@ jobs:
              if [ "$undocker" = "false" ]; then
                      sudo apt update; sudo apt install docker.io; sudo systemctl start docker
              fi
-             yes yes | sudo /usr/share/miniconda/uninstall.sh
              sudo rm -rf /usr/local/.ghcup /usr/local/share/powershell/ /usr/local/share/chromium /usr/local/julia1.11.4/ /usr/local/.ghcup /usr/local/share/powershell/ /usr/local/aws-* /usr/share/swift /opt/hostedtoolcache
       - name: Maximize space for docker build or custom flow
         if: ${{ steps.build-info.outputs.undocker == 'false' || steps.build-info.outputs.max-free-space == 'true' }}

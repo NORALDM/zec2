@@ -34,7 +34,7 @@ jobs:
         env:
              undocker: ${{ steps.build-info.outputs.undocker }}
         run: |
-             sudo apt remove --purge azure-cli google-* firefox llvm* temurin* snapd *jdk* microsoft-edge-stable powershell containerd.io libllvm* dotnet*
+             sudo apt remove --purge azure-cli google-* firefox temurin* snapd *jdk* microsoft-edge-stable powershell containerd.io dotnet*
              if [ "$undocker" = "false" ]; then
                      sudo apt update; sudo apt install docker.io; sudo systemctl start docker
              fi
